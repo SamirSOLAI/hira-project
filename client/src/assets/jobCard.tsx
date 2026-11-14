@@ -1,29 +1,31 @@
-type ContractType = "CDI" | "CDD" | "Stage";
+import type { MatchedJob } from "../../../shared/jobTypes";
 
-export type JobOverview = {
-  title: string;
-  entreprise: string;
-  location: string;
-  duration?: string;
-  contrat: ContractType;
+type JobCardProps = {
+  job: MatchedJob;
 };
 
-const JobCard = (props: JobOverview) => {
+const JobCard = ({ job }: JobCardProps) => {
   return (
     <article className="job-card">
       <div className="job-card-heading">
-        <span className="job-company-icon" aria-hidden="true">{props.entreprise.charAt(0)}</span>
-        <p className="job-company">{props.entreprise}</p>
-        <span className="job-contract">{props.contrat}</span>
+        <span className="job-company-icon" aria-hidden="true">
+          {job.employer_name.charAt(0)}
+        </span>
+        <p className="job-company">{job.employer_name}</p>
+        <span className="job-contract">{job.job_employment_type}</span>
       </div>
-      <h3 className="job-title">{props.title}</h3>
+      <h3 className="job-title">{job.job_title}</h3>
       <div className="job-details">
-        <p>{props.location}</p>
-        {props.duration && <p>Duration: {props.duration}</p>}
+        <p>{job.job_location}</p>
+        <p>Relevance: {job.relevance_score}/10</p>
       </div>
       <div className="job-actions">
-        <button type="button" className="job-apply" disabled>Apply</button>
-        <button type="button" className="job-save" disabled>Save job</button>
+        <button type="button" className="job-apply" disabled>
+          Apply
+        </button>
+        <button type="button" className="job-save" disabled>
+          Save job
+        </button>
       </div>
     </article>
   );
@@ -31,4 +33,3 @@ const JobCard = (props: JobOverview) => {
 
 export default JobCard;
 import "./JobCard.css";
-

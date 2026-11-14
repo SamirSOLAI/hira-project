@@ -1,14 +1,18 @@
+import { useState } from "react";
+import type { MatchedJob } from "../../shared/jobTypes";
+import "./App.css";
 import Header from "./assets/header/header";
 import JobSearchForm from "./assets/JobSearchForm";
-import "./App.css";
 import Listings from "./assets/listings";
 
 function App() {
+  const [jobs, setJobs] = useState<MatchedJob[]>([]);
+
   return (
     <>
       <Header />
-      <JobSearchForm />
-      <Listings />
+      <JobSearchForm setJobs={setJobs} />
+      <Listings jobs={jobs} />
       <button
         onClick={async () => {
           const response = await fetch("/api/v1/test");
@@ -16,8 +20,7 @@ function App() {
           console.log(data);
         }}
       >
-        {" "}
-        test the backend{" "}
+        test the backend
       </button>
     </>
   );

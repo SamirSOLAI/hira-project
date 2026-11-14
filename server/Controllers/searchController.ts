@@ -5,6 +5,7 @@ import {
   type JobSearchSpecs,
 } from "../services/geminiAPI.js";
 import { jobRetrieval } from "../services/jSearchAPI.js";
+import type { JobMatchingResults } from "../../shared/jobTypes.js";
 
 export const searchController = async (req: Request, res: Response) => {
   const userPrompt: string = req.body.prompt;
@@ -13,11 +14,11 @@ export const searchController = async (req: Request, res: Response) => {
 
   const jobsObject = await jobRetrieval(structuredPrompt!);
   const jobs = jobsObject.data.jobs;
-  const filteredJobs = await jobMatching(jobs, userPrompt);
+  const matchedJobs: JobMatchingResults = await jobMatching(jobs, userPrompt);
   res.status(200).json({
-    gemini: filteredJobs,
-    JSearch: jobs,
-    structuredPrompt,
+    matchedJobs,
+    // JSearch: jobs,
+    // structuredPrompt,
   });
   console.log(req.body);
 };

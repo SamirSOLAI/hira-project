@@ -1,9 +1,16 @@
 ﻿import { useState } from "react";
-import type { Job } from "./listings";
+import type { JobMatchingResults, MatchedJob } from "../../../shared/jobTypes";
 
-const JobSearchForm = () => {
+type JobSearchFormProps = {
+  setJobs: React.Dispatch<React.SetStateAction<MatchedJob[]>>;
+};
+
+type SearchResponse = {
+  matchedJobs: JobMatchingResults;
+};
+
+const JobSearchForm = ({ setJobs }: JobSearchFormProps) => {
   const [prompt, setPrompt] = useState<string>("");
-  const [jobs, setJobs] = useState<Job[]>([]);
 
   async function handlePrompt() {
     if (prompt.length < 4) {
@@ -22,9 +29,9 @@ const JobSearchForm = () => {
       if (!response.ok) {
         throw new Error("Search failed");
       }
-      const data = await response.json();
-      setJobs(data);
-      console.log(data, jobs);
+      const data = (await response.json()) as SearchResponse;
+      console.log(data);
+      setJobs(data.matchedJobs.jobs);
     } catch (err) {
       console.log(err);
     }
