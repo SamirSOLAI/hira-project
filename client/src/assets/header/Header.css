@@ -61,12 +61,18 @@
   border-radius: 2px;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .header-nav {
-    padding: 0 16px;
+    padding: 14px 16px 4px;
+    flex-direction: column;
+    gap: 4px;
   }
 
   .header-links {
-    gap: 20px;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
   }
+
+  .header-link { font-size: 14px; }
 }

@@ -1,0 +1,29 @@
+.site-footer {
+  margin-top: auto;
+  padding: 22px clamp(20px, 6vw, 96px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  border-top: 1px solid #cfdfd8;
+  color: #526a62;
+  font-size: 14px;
+}
+
+.site-footer nav {
+  display: flex;
+  gap: 20px;
+}
+
+.site-footer a {
+  color: #0f766e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

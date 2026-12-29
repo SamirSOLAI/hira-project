@@ -1,5 +1,6 @@
 ﻿import { useState } from "react";
 import type { JobMatchingResults, MatchedJob } from "../../../shared/jobTypes";
+import { useLocation } from "react-router";
 
 type JobSearchFormProps = {
   setJobs: React.Dispatch<React.SetStateAction<MatchedJob[]>>;
@@ -10,7 +11,10 @@ type SearchResponse = {
 };
 
 const JobSearchForm = ({ setJobs }: JobSearchFormProps) => {
-  const [prompt, setPrompt] = useState<string>("");
+  const { state } = useLocation();
+  const [prompt, setPrompt] = useState<string>(
+    typeof state?.prompt === "string" ? state.prompt : "",
+  );
 
   async function handlePrompt() {
     if (prompt.length < 4) {
