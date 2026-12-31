@@ -2,6 +2,9 @@ import "dotenv/config";
 import { connectDB } from "../config/db.js";
 import express from "express";
 import { searchController } from "../Controllers/searchController.js";
+import { signup } from "../Controllers/authController.js";
+import { validate } from "../middleware/validate.js";
+import { signupSchema } from "../validators/authValidator.js";
 
 //init the app
 const app = express();
@@ -23,6 +26,7 @@ router.get("/api/v1/test", (req, res) => {
 });
 
 router.post("/api/search", searchController);
+router.post("/api/auth/signup", validate(signupSchema), signup);
 //lisening
 app.listen(3001, () => {
   console.log("hello from the server yes");
